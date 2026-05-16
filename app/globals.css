@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #fdfbf7;
+  --ivory-muted: #f5f0e8;
+  --emerald-deep: #0d4f3c;
+  --emerald: #146b52;
+  --emerald-light: #1a8a68;
+  --gold: #c9a227;
+  --gold-light: #e8d48b;
+  --gold-border: #d4af37;
+  --slate-warm: #2c3338;
+  --slate-muted: #5c656d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-ivory-muted: var(--ivory-muted);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald: var(--emerald);
+  --color-emerald-light: var(--emerald-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--slate-warm);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Mobile-safe section spacing */
+.section-pad {
+  @apply py-12 sm:py-16 lg:py-24;
+}
+
+.section-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--emerald) 25%, transparent);
+  color: var(--emerald-deep);
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    105deg,
+    var(--gold) 0%,
+    var(--gold-light) 45%,
+    var(--gold) 90%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px rgba(13, 79, 60, 0.18);
+  }
+}
+
+.pattern-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--emerald) 8%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
 }
